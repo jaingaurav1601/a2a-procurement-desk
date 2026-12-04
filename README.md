@@ -1,6 +1,6 @@
 # A2A Procurement Desk
 
-Eight small agents and a conductor that take a construction equipment package from bids to a verdict: **PASS, HOLD or REVIEW before money moves**. Built for the Kaya AI Grand Challenge, Track 03 Vertical Agents.
+Nine small agents and a conductor that take a construction equipment package from bids to a verdict: **PASS, HOLD or REVIEW before money moves**. Built for the Kaya AI Grand Challenge, Track 03 Vertical Agents.
 
 **Try it live (no install, runs in your browser):** https://jaingaurav1601.github.io/a2a-procurement-desk/ . Load the sample or drop in your own bids, spec and purchase orders.
 

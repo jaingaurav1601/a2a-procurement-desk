@@ -1,0 +1,9 @@
+VENDOR FICT-C: Cobalt Switchgear (fictional)
+Package: synthetic sample, not a real company
+
+General liability insurance (USD): 5,000,000
+Experience modification rate (EMR): 0.82
+Years in business: 14
+Similar projects delivered, last 5 years: 9
+Customer references provided: 3
+UL 891 listed manufacturing facility: yes

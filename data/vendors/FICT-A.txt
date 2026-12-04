@@ -1,0 +1,10 @@
+VENDOR FICT-A: Alder Electric (fictional)
+Package: synthetic sample, not a real company
+
+General liability insurance (USD): 2,000,000
+Experience modification rate (EMR): 0.91
+Years in business: 11
+Similar projects delivered, last 5 years: 6
+Customer references provided: 2
+UL 891 listed manufacturing facility: yes
+Audited financial statements provided: yes

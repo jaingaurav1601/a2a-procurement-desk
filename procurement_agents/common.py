@@ -1,7 +1,7 @@
 """Shared result format: every answer cites sources, carries confidence, and says when a human must look."""
 import time
 
-VERSION = "0.1.0"
+VERSION = "0.2.0"
 MODEL_RULES = "rules-v0.1 (deterministic, no LLM)"
 # Findings below this confidence are handed to a person.
 HUMAN_THRESHOLD = 0.75

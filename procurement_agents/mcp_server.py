@@ -1,12 +1,12 @@
 """Minimal MCP server (JSON-RPC 2.0 over stdio, newline-delimited). Standard library only.
 
-Tools: level_bids, check_submittal, assess_delivery_risk, forecast_lead_time, run_project.
+Tools: level_bids, check_submittal, assess_delivery_risk, forecast_lead_time, check_vendors, find_products, run_project, run_workflow, gate_check.
 Each tool takes file contents inline or a path to a file.
 """
 import json
 import sys
 
-from . import bid_leveling, conductor, delivery_risk, lead_time, spec_compliance
+from . import bid_leveling, conductor, delivery_risk, gate, lead_time, product_discovery, spec_compliance, vendor_prequal, webapi, workflow
 
 PROTOCOL = "2024-11-05"
 
@@ -55,6 +55,25 @@ def t_project(a):
     return conductor.run_project(a["data_dir"], a.get("package_id", "PKG"))
 
 
+def t_vendors(a):
+    return vendor_prequal.prequal(a.get("package_id", "PKG"), "requirements", _txt(a, "requirements"), a["vendors"])
+
+
+def t_products(a):
+    return product_discovery.discover(a.get("package_id", "PKG"), "requirements", _txt(a, "requirements"), "catalog", _txt(a, "catalog"))
+
+
+def t_workflow(a):
+    if a.get("data_dir"):
+        return workflow.run(conductor.load_docs(a["data_dir"], a.get("package_id", "PKG-SWGR-480")), a.get("action", "award"), a.get("amount_usd"))
+    return webapi.run(a)
+
+
+def t_gate(a):
+    res = workflow.run(conductor.load_docs(a["data_dir"], a.get("package_id", "PKG-SWGR-480")), a.get("action", "award"), a.get("amount_usd"), a.get("vendor"))
+    return res["gate"]
+
+
 TOOLS = {
     "level_bids": ("Level bids against the RFQ scope. Give scope_text/path (CSV scope_id,description) and bids {name: text} or bids_dir.",
                    {"type": "object", "properties": {"package_id": {"type": "string"}, "scope_text": {"type": "string"},
@@ -64,7 +83,15 @@ TOOLS = {
     "forecast_lead_time": ("Forecast delivery ranges (P10/P50/P90 weeks) from a quoted-vs-actual history CSV. items: [{item, quoted_weeks, category?}].",
                            {"type": "object", "properties": {"package_id": {"type": "string"}, "history_text": {"type": "string"},
                             "history_path": {"type": "string"}, "items": {"type": "array"}}}, t_forecast),
-    "run_project": ("Run all three specialists on a data folder and return one answer with a human hand-off list.",
+    "check_vendors": ("Pre-qualify vendors against criteria. vendors {name: text}; requirements_text/path CSV criterion,op,value. Missing facts are 'unverified', never guessed.",
+                      {"type": "object", "properties": {"package_id": {"type": "string"}, "vendors": {"type": "object"}, "requirements_text": {"type": "string"}, "requirements_path": {"type": "string"}}}, t_vendors),
+    "find_products": ("Match required parameters to products in a supplied catalog. Never names a product outside the catalog.",
+                      {"type": "object", "properties": {"package_id": {"type": "string"}, "catalog_text": {"type": "string"}, "catalog_path": {"type": "string"}, "requirements_text": {"type": "string"}, "requirements_path": {"type": "string"}}}, t_products),
+    "run_workflow": ("Full workflow: bid leveling, spec check, prequal, product match, forecast, delivery risk, debate, gate (PASS/HOLD/REVIEW), vendor chase (simulated sends), audit trail. Give data_dir, or inline texts (scope, bids, spec, submittal, pos, schedule, ...).",
+                     {"type": "object", "properties": {"data_dir": {"type": "string"}, "package_id": {"type": "string"}, "action": {"type": "string", "enum": ["award", "payment"]}, "amount_usd": {"type": "number"}}}, t_workflow),
+    "gate_check": ("Check before money moves: PASS / HOLD / REVIEW for an award or payment to a vendor, with rule IDs and sources.",
+                   {"type": "object", "properties": {"data_dir": {"type": "string"}, "vendor": {"type": "string"}, "action": {"type": "string", "enum": ["award", "payment"]}, "amount_usd": {"type": "number"}}, "required": ["data_dir"]}, t_gate),
+    "run_project": ("Run the specialists on a data folder and return one answer with the cross-findings.",
                     {"type": "object", "properties": {"data_dir": {"type": "string"}, "package_id": {"type": "string"}},
                      "required": ["data_dir"]}, t_project),
 }
@@ -75,7 +102,7 @@ def handle(msg):
     if method == "initialize":
         return {"jsonrpc": "2.0", "id": mid, "result": {
             "protocolVersion": PROTOCOL, "capabilities": {"tools": {}},
-            "serverInfo": {"name": "a2a-procurement-desk", "version": "0.1.0"}}}
+            "serverInfo": {"name": "a2a-procurement-desk", "version": "0.2.0"}}}
     if method == "tools/list":
         return {"jsonrpc": "2.0", "id": mid, "result": {"tools": [
             {"name": n, "description": d, "inputSchema": s} for n, (d, s, _) in TOOLS.items()]}}

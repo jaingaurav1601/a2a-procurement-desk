@@ -1,0 +1,8 @@
+criterion,op,value,why
+General liability insurance (USD),>=,3000000,Owner insurance requirement (fictional)
+Experience modification rate (EMR),<=,1.0,Safety record threshold (fictional)
+Years in business,>=,5,Minimum track record (fictional)
+"Similar projects delivered, last 5 years",>=,3,Relevant experience (fictional)
+Customer references provided,>=,2,Reference check (fictional)
+UL 891 listed manufacturing facility,yes,,Required for switchboards (fictional)
+Audited financial statements provided,yes,,Financial standing (fictional)

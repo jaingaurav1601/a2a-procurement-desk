@@ -1,0 +1,10 @@
+VENDOR FICT-B: Basalt Power Systems (fictional)
+Package: synthetic sample, not a real company
+
+General liability insurance (USD): 5,000,000
+Experience modification rate (EMR): 1.35
+Years in business: 4
+Similar projects delivered, last 5 years: 2
+Customer references provided: 1
+UL 891 listed manufacturing facility: not stated
+Audited financial statements provided: no

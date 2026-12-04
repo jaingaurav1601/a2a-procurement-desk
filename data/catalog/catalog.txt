@@ -1,0 +1,29 @@
+CATALOG (fictional, synthetic sample; not real products or model numbers)
+
+PRODUCT CS-3200: Cobalt CS-3200 LV switchboard (fictional)
+Vendor: FICT-C
+Rated current (A): 3200
+Voltage (V): 480
+Short-circuit rating (kA): 65
+Metering accuracy class: 0.5
+Bus material: copper
+Seismic certification: Zone 4
+Lead time (weeks): 22
+
+PRODUCT AL-3200: Alder AL-3200 LV switchboard (fictional)
+Vendor: FICT-A
+Rated current (A): 3200
+Voltage (V): 480
+Short-circuit rating (kA): 42
+Metering accuracy class: 0.5
+Bus material: copper
+Seismic certification: Zone 4
+Lead time (weeks): 26
+
+PRODUCT BP-2500: Basalt BP-2500 LV switchboard (fictional)
+Vendor: FICT-B
+Rated current (A): 2500
+Voltage (V): 480
+Short-circuit rating (kA): 65
+Bus material: aluminum
+Lead time (weeks): 18

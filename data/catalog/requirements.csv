@@ -1,0 +1,7 @@
+parameter,op,value
+Rated current (A),>=,3200
+Voltage (V),=,480
+Short-circuit rating (kA),>=,65
+Metering accuracy class,<=,0.5
+Bus material,=,copper
+Seismic certification,=,Zone 4

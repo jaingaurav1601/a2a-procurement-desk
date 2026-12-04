@@ -19,7 +19,7 @@ class Sample(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.out = conductor.run_project(SAMPLE)
-        cls.a, cls.b, cls.c, cls.d = cls.out["result"]["specialists"]
+        cls.a, cls.b, cls.c, cls.d = cls.out["result"]["specialists"][:4]
 
     def test_bid_c_only_full_scope(self):
         self.assertEqual(self.a["result"]["fully_scoped_bids"], ["FICT-C"])

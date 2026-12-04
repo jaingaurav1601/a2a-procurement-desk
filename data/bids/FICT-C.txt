@@ -1,0 +1,24 @@
+BID FICT-C: Cobalt Switchgear (fictional)
+Package: PKG-SWGR-480 (synthetic sample project, not a real tender)
+
+Total price (USD): 455,000
+Quoted lead time: 22 weeks from approved drawings
+
+SCOPE INCLUDED:
+  - S1: Main LV switchboard, 3200A, 480V, 3-phase, 65kA short-circuit rating
+  - S2: Four feeder breaker sections, 800A, with ground-fault protection
+  - S3: Integrated power metering on every feeder
+  - S4: Factory witness test (FAT) for the assembled lineup
+  - S5: Site delivery to ground-floor dock and offloading
+  - S6: Installation supervision by manufacturer technician (3 days)
+  - S7: Spare parts kit (breaker trip units x2, fuses x12)
+  - S8: Seismic anchorage certification, Zone 4
+  - S9: Training for 6 operators (1 day)
+  - S10: Drawings and O&M manuals, 3 sets
+
+EXCLUSIONS:
+  - None stated
+
+COMMERCIAL CONDITIONS:
+  - 50% advance payment required
+  - Delivery date contingent on receipt of approved drawings within 10 days of order

@@ -1,0 +1,4 @@
+po,item,vendor_id,value_usd,order_date,lead_note,needed_on_site
+PO-2001,Panelboards,FICT-E,91000,2027-03-01,quoted_lead_weeks=16,2027-06-30
+PO-2002,Fire pump controller,FICT-D,40000,2027-03-01,quoted_lead_weeks=12,2027-06-15
+PO-2003,Busway,FICT-D,60000,2027-03-01,quoted_lead_weeks=10,2027-08-30

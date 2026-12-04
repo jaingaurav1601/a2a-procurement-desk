@@ -1,0 +1,16 @@
+SPEC SECTION 26 24 13 (SYNTHETIC SAMPLE) - LOW-VOLTAGE SWITCHBOARDS
+2.1 Ratings
+  2.1.1 Voltage: 480V, 3-phase, 3-wire plus ground.
+  2.1.2 Main bus: 3200A minimum, copper.
+  2.1.3 Short-circuit withstand: 65kA minimum at 480V.
+2.2 Protection
+  2.2.1 Feeder breakers shall be insulated-case or molded-case, rated 800A.
+  2.2.2 Ground-fault protection shall be provided on all feeders of 1000A and above and on the main.
+2.3 Metering
+  2.3.1 Each feeder shall have revenue-grade metering, accuracy class 0.5 or better.
+2.4 Enclosure
+  2.4.1 NEMA 1 enclosure, front-accessible.
+2.5 Seismic
+  2.5.1 Equipment shall be certified for Seismic Design Category D (Zone 4 equivalent).
+2.6 Testing
+  2.6.1 Factory witness testing is required before shipment.

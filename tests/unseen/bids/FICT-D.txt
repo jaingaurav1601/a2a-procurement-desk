@@ -1,0 +1,20 @@
+BID FICT-D: Dune Panels (fictional)
+Package: PKG-PNL-208 (synthetic)
+
+Total price (USD): 98,200
+Quoted lead time: 14 weeks from approved drawings
+
+SCOPE INCLUDED:
+  - P1: Distribution panelboard, 1200A, 208V, 3-phase, 42kA rating
+  - P2: Twelve branch breakers, 100A
+  - P3: Revenue metering on main
+  - P4: Factory test report
+  - P5: Delivery to loading dock
+
+EXCLUSIONS:
+  - Start-up and commissioning (P6)
+  - Spare breaker kit (P7)
+
+COMMERCIAL CONDITIONS:
+  - Price valid 45 days
+  - 30% advance payment required

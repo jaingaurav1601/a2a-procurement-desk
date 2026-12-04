@@ -1,0 +1,10 @@
+SPEC SECTION 26 24 16 (SYNTHETIC) - PANELBOARDS
+2.1 Ratings
+  2.1.1 Bus: 1200A minimum, aluminium acceptable.
+  2.1.2 Short-circuit rating: 42kA minimum at 208V.
+2.2 Metering
+  2.2.1 Revenue metering on the main, accuracy class 0.5 or better.
+2.3 Enclosure
+  2.3.1 NEMA 3R enclosure, front-accessible.
+2.4 Seismic
+  2.4.1 Seismic certification to Zone 4.

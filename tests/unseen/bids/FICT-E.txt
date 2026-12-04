@@ -1,0 +1,20 @@
+BID FICT-E: Elm Controls (fictional)
+Package: PKG-PNL-208 (synthetic)
+
+Total price (USD): 91,000
+Quoted lead time: 16 weeks from approved drawings
+
+SCOPE INCLUDED:
+  - P1: Distribution panelboard, 1200A, 208V, 3-phase, 42kA rating
+  - P2: Twelve branch breakers, 100A
+  - P3: Revenue metering on main
+  - P4: Factory test report
+  - P5: Delivery to loading dock
+  - P6: Start-up and commissioning by technician (2 days)
+  - P7: Spare breaker kit x3
+
+EXCLUSIONS:
+  - None stated
+
+COMMERCIAL CONDITIONS:
+  - Price valid 60 days

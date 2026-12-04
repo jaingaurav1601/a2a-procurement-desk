@@ -1,0 +1,23 @@
+BID FICT-A: Alder Electric (fictional)
+Package: PKG-SWGR-480 (synthetic sample project, not a real tender)
+
+Total price (USD): 412,000
+Quoted lead time: 26 weeks from approved drawings
+
+SCOPE INCLUDED:
+  - S1: Main LV switchboard, 3200A, 480V, 3-phase, 65kA short-circuit rating
+  - S2: Four feeder breaker sections, 800A, with ground-fault protection
+  - S3: Integrated power metering on every feeder
+  - S4: Factory witness test (FAT) for the assembled lineup
+  - S5: Site delivery to ground-floor dock and offloading
+  - S8: Seismic anchorage certification, Zone 4
+  - S10: Drawings and O&M manuals, 3 sets
+
+EXCLUSIONS:
+  - Installation supervision (S6)
+  - Spare parts (S7)
+  - Training (S9)
+
+COMMERCIAL CONDITIONS:
+  - Price valid 30 days
+  - Offloading by others if crane required

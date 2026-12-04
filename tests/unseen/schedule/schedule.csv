@@ -1,0 +1,7 @@
+task_id,name,start,finish,predecessors,po
+A1,Order panelboards,2027-03-01,2027-03-02,,PO-2001
+A2,Panelboard delivery,2027-03-03,2027-06-20,A1,PO-2001
+A3,Install panelboards,2027-06-30,2027-07-30,A2,
+A4,Fire pump controller delivery,2027-03-01,2027-06-15,,PO-2002
+A5,Fire pump test,2027-06-16,2027-07-01,A4,
+A6,Busway delivery,2027-03-01,2027-08-30,,PO-2003

@@ -1,0 +1,22 @@
+BID FICT-B: Birchline Power (fictional)
+Package: PKG-SWGR-480 (synthetic sample project, not a real tender)
+
+Total price (USD): 378,500
+Quoted lead time: 34 weeks from approved drawings
+
+SCOPE INCLUDED:
+  - S1: Main LV switchboard, 3200A, 480V, 3-phase, 65kA short-circuit rating
+  - S2: Four feeder breaker sections, 800A, with ground-fault protection
+  - S4: Factory witness test (FAT) for the assembled lineup
+  - S5: Site delivery to ground-floor dock and offloading
+  - S10: Drawings and O&M manuals, 3 sets
+
+EXCLUSIONS:
+  - Power metering (S3) by others
+  - Seismic certification (S8) not included
+  - Spare parts (S7)
+
+COMMERCIAL CONDITIONS:
+  - Price excludes freight insurance
+  - FAT witness limited to 1 attendee
+  - Prices subject to copper index adjustment at shipment

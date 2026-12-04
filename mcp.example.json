@@ -1,0 +1,1 @@
+{"mcpServers": {"procurement-desk": {"command": "python3", "args": ["-m", "procurement_agents.mcp_server"]}}}

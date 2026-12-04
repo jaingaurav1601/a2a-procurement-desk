@@ -1,0 +1,6 @@
+SUBMITTAL (SYNTHETIC) - Elm Controls (fictional) - Rev B
+1. Bus: aluminum, 1200A.
+2. Short-circuit rating: 65kA at 208V.
+3. Metering: class 0.2 on main.
+4. Enclosure: NEMA 1, front access.
+5. Seismic: certified to Zone 3.

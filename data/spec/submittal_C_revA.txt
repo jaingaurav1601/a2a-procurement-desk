@@ -1,0 +1,8 @@
+SUBMITTAL (SYNTHETIC) - Cobalt Switchgear (fictional) - Rev A
+1. Main bus: aluminum, rated 3200A.
+2. Short-circuit withstand: 65kA at 480V.
+3. Feeder breakers: molded-case, 800A. Ground-fault protection: main only.
+4. Metering: class 1.0 on each feeder.
+5. Enclosure: NEMA 1, front and rear access.
+6. Seismic: certified to Zone 4.
+7. Factory witness test: offered, 1 attendee.

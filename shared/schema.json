@@ -1,0 +1,41 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Procurement suite shared formats (v0.1)",
+  "definitions": {
+    "source_ref": {
+      "type": "object",
+      "required": ["document", "locator"],
+      "properties": {
+        "document": {"type": "string", "description": "File name or id of the source document"},
+        "locator": {"type": "string", "description": "Page, section, clause, row id or line the claim comes from"},
+        "quote": {"type": "string", "description": "Short verbatim excerpt supporting the claim"}
+      }
+    },
+    "finding": {
+      "type": "object",
+      "required": ["id", "statement", "sources", "confidence", "needs_human"],
+      "properties": {
+        "id": {"type": "string"},
+        "statement": {"type": "string"},
+        "sources": {"type": "array", "minItems": 1, "items": {"$ref": "#/definitions/source_ref"}},
+        "confidence": {"type": "number", "minimum": 0, "maximum": 1},
+        "needs_human": {"type": "boolean", "description": "True when confidence is below the specialist's threshold or sources conflict"},
+        "human_reason": {"type": "string"}
+      }
+    },
+    "envelope": {
+      "type": "object",
+      "required": ["specialist", "version", "package_id", "findings", "model", "run_cost_usd", "latency_s"],
+      "properties": {
+        "specialist": {"enum": ["bid_leveling", "spec_compliance", "delivery_risk"]},
+        "version": {"type": "string"},
+        "package_id": {"type": "string"},
+        "findings": {"type": "array", "items": {"$ref": "#/definitions/finding"}},
+        "result": {"type": "object", "description": "Specialist-specific structured result"},
+        "model": {"type": "string"},
+        "run_cost_usd": {"type": "number"},
+        "latency_s": {"type": "number"}
+      }
+    }
+  }
+}

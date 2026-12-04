@@ -1,7 +1,7 @@
 """Visible multi-agent run: each specialist states a position on the proposed award, disagreements are listed,
 and the conductor applies the gate rules to resolve them. Positions are built from each specialist's own findings."""
 from . import gate
-from .common import Timer, envelope
+from .common import Timer, envelope, src
 
 
 def run(package_id, parts, submittal_text="", candidate=None):
@@ -14,7 +14,7 @@ def run(package_id, parts, submittal_text="", candidate=None):
             say.append({"agent": agent, "stance": stance, "claim": claim, "confidence": conf, "evidence": ev or []})
         rec = bl["result"]["recommendation"]
         if cand:
-            post("bid_leveling", "PROPOSE", f"Award {cand}. " + (rec["reasons"][0] if rec.get("award") == cand else ""), 0.8, [bl["findings"][0]["sources"][0]] if bl["findings"] else [])
+            post("bid_leveling", "PROPOSE", f"Award {cand}. " + (rec["reasons"][0] if rec.get("award") == cand else ""), 0.8, [src(f"{cand}.txt", "Scope list")])
         hits = gate.evaluate(cand, "award", parts, sv) if cand else []
         by = lambda r: [h for h in hits if h["rule"] == r]
         sc = parts.get("spec_compliance")

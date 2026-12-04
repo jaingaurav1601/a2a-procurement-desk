@@ -36,3 +36,10 @@ def run_json(s):
         return json.dumps(run(json.loads(s)))
     except Exception as e:  # return the error to the page instead of crashing
         return json.dumps({"error": str(e)})
+
+
+def advise_json(result_json, advisor, comment, override=""):
+    """Advisor seat for the browser demo: add a comment or override to the audit trail. Never changes the original verdict."""
+    res = json.loads(result_json)
+    workflow.advise(res, advisor or "advisor", comment or "(no comment)", override or None)
+    return json.dumps(res)

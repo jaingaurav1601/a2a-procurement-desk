@@ -48,7 +48,7 @@ An optional language-model layer (to read messy PDFs and word the debate) is a p
 python3 -m procurement_agents.workflow data            # full workflow, readable
 python3 -m procurement_agents.workflow data --action payment
 python3 -m procurement_agents.conductor data            # specialists only
-python3 -m unittest discover -s tests -v                # 31 tests
+python3 -m unittest discover -s tests -v                # 32 tests
 python3 build_web.py                                    # rebuild the browser bundle (docs/bundle.js)
 ```
 

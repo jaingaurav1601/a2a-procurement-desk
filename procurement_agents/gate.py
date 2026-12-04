@@ -60,7 +60,7 @@ def evaluate(vendor, action, parts, submittal_vendor=None, amount_usd=None, paym
         if late:
             add("G6", "; ".join(f"{p['po']} {p['item']}: float {p['float_days']} d" + (f", P90 {p['p90_float_days']} d" if p.get("p90_float_days") is not None else "") for p in late),
                 [src("purchase_orders.csv", p["po"]) for p in late][:3], 0.85)
-    human = [f for p in parts.values() for f in p["findings"] if f["needs_human"] and vendor in (f["statement"] + " ".join(s["document"] for s in f["sources"]))]
+    human = [f for p in parts.values() for f in p["findings"] if f["needs_human"] and f["id"] != "award-recommendation" and vendor in (f["statement"] + " ".join(s["document"] for s in f["sources"]))]
     if human and not hits:
         add("G7", f"{len(human)} finding(s) for {vendor} are flagged for a person", human[0]["sources"][:2], 0.6)
     return hits

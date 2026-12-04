@@ -122,3 +122,17 @@ class Workflow(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class FixAndPass(unittest.TestCase):
+    def test_hold_to_review_to_pass(self):
+        d = conductor.load_docs(DATA)
+        self.assertEqual(workflow.run(d)["gate"]["result"]["decision"], "HOLD")
+        s = d["submittal"][1].replace("aluminum", "copper").replace("main only", "main and all feeders").replace("class 1.0", "class 0.5") \
+            .replace("front and rear access", "front access").replace("1 attendee", "2 attendees")
+        d["submittal"] = (d["submittal"][0], s)
+        self.assertEqual(workflow.run(d)["gate"]["result"]["decision"], "REVIEW")
+        d["vendors"]["FICT-C.txt"] += "Audited financial statements provided: yes\n"
+        d["bids"]["FICT-C.txt"] = d["bids"]["FICT-C.txt"].replace("  - 50% advance payment required\n", "  - Price valid 60 days\n") \
+            .replace("  - Delivery date contingent on receipt of approved drawings within 10 days of order\n", "")
+        self.assertEqual(workflow.run(d)["gate"]["result"]["decision"], "PASS")

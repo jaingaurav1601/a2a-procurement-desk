@@ -28,6 +28,10 @@ Workflow: RFQ intake, bid leveling, vendor pre-qualification, spec check, produc
 - **Human advisor (optional, never blocks):** an advisor can comment or override any decision after the fact (`workflow.advise`, or the Advisor seat in the demo). Each comment or override is a new audit entry. The original verdict stays on the record.
 - **Rules verify every output.** Every finding carries sources (document, line or clause, short quote) and a confidence. Low-confidence findings are not silently accepted: the conservative default applies and they stay visible for an advisor.
 
+## Shared finding schema
+
+All nine agents return findings in one format, built by `procurement_agents/common.py` and described in `shared/schema.json`. Each finding has `id`, `statement`, `sources` (a list of `document`, `locator` and an optional short `quote`), `confidence` (0 to 1), `needs_human` and, when set, `human_reason`. Confidence below 0.75 sets `needs_human`. Every agent output is wrapped in the same envelope (specialist, package id, findings, result, elapsed time, model, cost), so the conductor, the gate and the MCP tools consume them the same way.
+
 ## Models, cost and latency
 
 All agents are **rules-based. They call no language model.** The `model` field in every result says `rules-v0.1 (deterministic, no LLM)`. There is no model name or token count to report because no model is used.

@@ -15,16 +15,20 @@ RULES = {
     "G5": ("REVIEW", "Bid carries payment or delivery conditions that need negotiation"),
     "G6": ("REVIEW", "A purchase order for this vendor is forecast to miss its need date"),
     "G7": ("REVIEW", "Findings for this vendor still need a person"),
+    "G0": ("REVIEW", "No specialist evidence for this vendor: nothing was checked, so the money stays held"),
+    "G8": ("REVIEW", "The submittal could not be matched to a vendor: its spec deviations stay an open item"),
 }
 
 
 def vendor_of_submittal(submittal_text, bids):
-    first = submittal_text.splitlines()[0].lower() if submittal_text else ""
+    """Match the submittal to a bidder by name in its first five lines. No match or more than one match returns None (open item, rule G8)."""
+    head = " ".join((submittal_text or "").splitlines()[:5]).lower()
+    found = []
     for r in bids:
         name = r["vendor"].split("(")[0].strip().lower()
-        if name and name in first:
-            return r["bid"]
-    return None
+        if name and name in head and r["bid"] not in found:
+            found.append(r["bid"])
+    return found[0] if len(found) == 1 else None
 
 
 def evaluate(vendor, action, parts, submittal_vendor=None, amount_usd=None, payment_kind=None):
@@ -35,6 +39,12 @@ def evaluate(vendor, action, parts, submittal_vendor=None, amount_usd=None, paym
     bl = parts.get("bid_leveling")
     row = next((r for r in bl["result"]["bids"] if r["bid"] == vendor), None) if bl else None
     sc = parts.get("spec_compliance")
+    pq0 = parts.get("vendor_prequal")
+    known = bool(row) or bool(pq0 and any(r["vendor"] == vendor for r in pq0["result"]["vendors"]))
+    if not known:
+        add("G0", f"No bid or pre-qualification record for '{vendor}' in the supplied documents; the gate never passes on no evidence.", [src("gate", "no evidence")], 0.95)
+    if sc and not submittal_vendor:
+        add("G8", "A submittal was supplied but its first line does not name any bidder, so it is not tied to any vendor. Treat its deviations as open for every vendor until matched.", [src("submittal", "first line")], 0.8)
     if sc and submittal_vendor == vendor and sc["result"]["deviations"]:
         devs = [c for c in sc["result"]["clauses"] if c["status"] == "deviation"]
         ids = {"spec-" + c["clause"] for c in devs}
@@ -88,7 +98,7 @@ def check(package_id, vendor, action, parts, submittal_vendor=None, amount_usd=N
     res = {"vendor": vendor, "action": action, "amount_usd": amount_usd, "decision": decision, "rules_hit": [h["rule"] for h in hits],
            "hits": hits, "rules_checked": RULES_LIST(),
            "autonomous_action": ACTIONS[decision].format(action=action, vendor=vendor),
-           "note": "The agents act on this verdict on their own. In this demo the action is simulated: no money moves."}
+           "note": "The verdict is automatic (rules, no human needed). The action it selects is only recorded as simulated: no money moves."}
     return envelope("gate", package_id, fs, res, t.elapsed)
 
 

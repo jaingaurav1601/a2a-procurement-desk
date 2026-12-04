@@ -1,5 +1,5 @@
 """End-to-end workflow: intake -> bid leveling -> spec check -> prequal -> product match -> lead-time forecast -> delivery risk
--> debate -> gate -> vendor chase -> audit. Agents act on the verdict on their own (all actions simulated in the demo); a human advisor seat is optional and non-blocking. One call, any documents in the documented text formats."""
+-> debate -> gate -> vendor chase -> audit. The verdict is automatic; the action it selects is only recorded as simulated in the demo; a human advisor seat is optional and non-blocking. One call, any documents in the documented text formats."""
 import json
 
 from . import audit as audit_mod, conductor, debate, gate, vendor_chase

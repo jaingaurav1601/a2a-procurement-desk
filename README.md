@@ -4,6 +4,9 @@ Nine small agents and a conductor that take a construction equipment package fro
 
 **Try it live (no install, runs in your browser):** https://jaingaurav1601.github.io/a2a-procurement-desk/ . Load the sample or drop in your own bids, spec and purchase orders.
 
+**Team:** Gaurav Jain and Bhavya Jain (both SnapBooks). Track 03 Vertical Agents, Professionals division.
+**Demo video (5 min max):** https://youtu.be/prh_qTSrBeE (a re-cut with the live screen recording is in progress). **Slide deck:** [docs/deck.pdf](docs/deck.pdf). **Market notes:** [docs/MARKET.md](docs/MARKET.md).
+
 ## What it does
 
 Workflow: RFQ intake, bid leveling, vendor pre-qualification, spec check, product match, lead-time forecast, delivery risk, **debate**, **gate**, **vendor chase**, audit trail.
@@ -23,7 +26,7 @@ Workflow: RFQ intake, bid leveling, vendor pre-qualification, spec check, produc
 
 ## What is autonomous, what is simulated, what is a human
 
-- **Autonomous:** the conductor and the gate decide on their own. PASS means the agents proceed. HOLD means they block the award or payment and chase the fixes. REVIEW means a fact is missing or a condition is open: they hold the money (the conservative default), chase the fact and re-run the gate. Nobody has to answer for the system to act.
+- **Automatic decisions, simulated actions:** the conductor and the gate reach a verdict by rules, with no human needed. The verdict also selects the action (PASS: release, HOLD: block and chase the fixes, REVIEW: hold the money, chase the missing fact, re-run the gate), but every action is only recorded as SIMULATED. Nothing real happens. In a real deployment the same verdict would drive real systems; that part is not built here.
 - **Simulated in this repo and in the live demo:** the actions. No money moves. The vendor chaser writes messages to a simulated outbox. Nothing is emailed or called, and no vendor contact is invented (`to` says "contact not on file"). A real deployment needs a real payment system, a mail connection and real contacts, which are not part of this entry.
 - **Human advisor (optional, never blocks):** an advisor can comment or override any decision after the fact (`workflow.advise`, or the Advisor seat in the demo). Each comment or override is a new audit entry. The original verdict stays on the record.
 - **Rules verify every output.** Every finding carries sources (document, line or clause, short quote) and a confidence. Low-confidence findings are not silently accepted: the conservative default applies and they stay visible for an advisor.
@@ -31,6 +34,14 @@ Workflow: RFQ intake, bid leveling, vendor pre-qualification, spec check, produc
 ## Shared finding schema
 
 All nine agents return findings in one format, built by `procurement_agents/common.py` and described in `shared/schema.json`. Each finding has `id`, `statement`, `sources` (a list of `document`, `locator` and an optional short `quote`), `confidence` (0 to 1), `needs_human` and, when set, `human_reason`. Confidence below 0.75 sets `needs_human`. Every agent output is wrapped in the same envelope (specialist, package id, findings, result, elapsed time, model, cost), so the conductor, the gate and the MCP tools consume them the same way.
+
+## Why rules verify the output
+
+With no language model, a verdict can only come from a rule that points at a document line, so every output can be re-checked by reading the cited source. The gate never passes on no evidence: an unknown vendor, or a missing check, returns REVIEW (rules G0 and G8), not PASS.
+
+## MCP tools read caller-given paths
+
+The MCP tools (`data_dir`, `*_path`, `bids_dir`) open whatever file or folder the caller names, with the caller's own file permissions. Run the server only for a client you trust, or give it a data folder you control. It makes no network calls.
 
 ## Models, cost and latency
 
@@ -52,7 +63,7 @@ An optional language-model layer (to read messy PDFs and word the debate) is a p
 python3 -m procurement_agents.workflow data            # full workflow, readable
 python3 -m procurement_agents.workflow data --action payment
 python3 -m procurement_agents.conductor data            # specialists only
-python3 -m unittest discover -s tests -v                # 32 tests
+python3 -m unittest discover -s tests -v                # 34 tests
 python3 build_web.py                                    # rebuild the browser bundle (docs/bundle.js)
 ```
 

@@ -8,3 +8,7 @@ Vendor names are marked "(fictional)". Prices, lead times and ratings are made u
 - The schedule and POs hide risk on purpose: transformer lead time vs need date, and a switchgear window with little float.
 
 How it was built: written by hand. Specs follow the general shape of common low-voltage switchboard requirements; the numbers are not from any real project.
+
+## Lead time history (data/history/lead_time_history.csv)
+
+150 invented records (30 per category: switchgear, transformer, generator, cable, panelboard) made with a seeded random generator (seed 20261204). Quoted weeks are drawn around a typical value per category and actual weeks are quoted weeks times a random ratio with a category-specific mean and spread. They are NOT market data. They exist to test the forecast code. Replace the file with your own purchase history to get real ranges.

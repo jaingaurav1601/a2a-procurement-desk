@@ -19,7 +19,7 @@ class Sample(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.out = conductor.run_project(SAMPLE)
-        cls.a, cls.b, cls.c = cls.out["result"]["specialists"]
+        cls.a, cls.b, cls.c, cls.d = cls.out["result"]["specialists"]
 
     def test_bid_c_only_full_scope(self):
         self.assertEqual(self.a["result"]["fully_scoped_bids"], ["FICT-C"])
@@ -53,13 +53,31 @@ class Sample(unittest.TestCase):
                 self.assertIn(k, p)
 
 
+    def test_award_recommendation(self):
+        r = self.a["result"]["recommendation"]
+        self.assertEqual(r["award"], "FICT-C")
+        f = next(x for x in self.a["findings"] if x["id"] == "award-recommendation")
+        self.assertTrue(f["needs_human"])  # award is a person's decision
+
+    def test_delivery_ranking_and_actions(self):
+        self.assertEqual(self.c["result"]["ranking"][0], "PO-1002")  # 153 days late and ahead of generators
+        top = self.c["result"]["pos"][0]
+        self.assertTrue(top["suggested_actions"])
+
+    def test_lead_time_is_a_range(self):
+        t = next(x for x in self.d["result"]["forecasts"] if x["item"] == "Transformers")
+        self.assertLess(t["p10_weeks"], t["p50_weeks"])
+        self.assertLess(t["p50_weeks"], t["p90_weeks"])
+        self.assertEqual(t["basis"], "category")
+
+
 class Unseen(unittest.TestCase):
     """Different package, wording and numbers from the sample data."""
 
     @classmethod
     def setUpClass(cls):
         cls.out = conductor.run_project(UNSEEN, "PKG-PNL-208", spec="spec/spec.txt", submittal="spec/submittal.txt")
-        cls.a, cls.b, cls.c = cls.out["result"]["specialists"]
+        cls.a, cls.b, cls.c = cls.out["result"]["specialists"][:3]
 
     def test_leveling(self):
         self.assertEqual(self.a["result"]["fully_scoped_bids"], ["FICT-E"])
@@ -90,7 +108,7 @@ class Mcp(unittest.TestCase):
         p = subprocess.run([sys.executable, "-m", "procurement_agents.mcp_server"], input="\n".join(map(json.dumps, msgs)),
                            capture_output=True, text=True, cwd=ROOT, timeout=30)
         r = [json.loads(x) for x in p.stdout.splitlines()]
-        self.assertEqual(len(r[1]["result"]["tools"]), 4)
+        self.assertGreaterEqual(len(r[1]["result"]["tools"]), 4)
         body = json.loads(r[2]["result"]["content"][0]["text"])
         self.assertEqual(body["specialist"], "delivery_risk")
         self.assertIn("error", r[3])

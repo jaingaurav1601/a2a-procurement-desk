@@ -2,7 +2,7 @@
 import json
 import os
 
-from . import bid_leveling, delivery_risk, spec_compliance
+from . import bid_leveling, delivery_risk, lead_time, spec_compliance
 from .common import Timer, envelope, finding, src
 
 
@@ -17,14 +17,24 @@ def _read(p):
 
 def run_project(data_dir, package_id="PKG-SWGR-480", spec="spec/spec_26_24_13.txt",
                 submittal="spec/submittal_C_revA.txt", bids_dir="bids", scope="bids/rfq_scope.csv",
-                pos="schedule/purchase_orders.csv", schedule="schedule/schedule.csv"):
+                pos="schedule/purchase_orders.csv", schedule="schedule/schedule.csv",
+                history="history/lead_time_history.csv"):
     j = lambda *p: os.path.join(data_dir, *p)
     bids = {f[:-4]: _read(j(bids_dir, f)) for f in sorted(os.listdir(j(bids_dir))) if f.endswith(".txt")}
     with Timer() as t:
         a = bid_leveling.level(package_id, _read(j(scope)), bids)
         b = spec_compliance.check(package_id, os.path.basename(spec), _read(j(spec)), os.path.basename(submittal), _read(j(submittal)))
-        c = delivery_risk.assess(package_id, os.path.basename(pos), _read(j(pos)), os.path.basename(schedule), _read(j(schedule)))
-    parts = [a, b, c]
+        hist_path = j(history)
+        hist_text = _read(hist_path) if os.path.exists(hist_path) else None
+        c = delivery_risk.assess(package_id, os.path.basename(pos), _read(j(pos)), os.path.basename(schedule), _read(j(schedule)),
+                                 os.path.basename(history), hist_text)
+        d = None
+        if hist_text:
+            import csv, io
+            items = [{"item": r["item"], "quoted_weeks": int(__import__("re").search(r"(\d+)", r["lead_note"]).group(1))}
+                     for r in csv.DictReader(io.StringIO(_read(j(pos))))]
+            d = lead_time.forecast(package_id, os.path.basename(history), hist_text, items)
+    parts = [a, b, c] + ([d] if d else [])
     cross = []
     sub_first = _read(j(submittal)).splitlines()[0].lower()
     for r in ra_rows(a):
@@ -45,7 +55,10 @@ def run_project(data_dir, package_id="PKG-SWGR-480", spec="spec/spec_26_24_13.tx
     else:
         headline.append("No bid covers the full RFQ scope.")
     headline.append(f"Submittal: {b['result']['deviations']} deviation(s), {b['result']['needs_review']} item(s) need review. {b['result']['recommendation']}")
-    headline.append(f"Delivery: {c['result']['late']} PO(s) late, {c['result']['thin']} with thin float.")
+    rc = c["result"]
+    headline.append(f"Delivery: {rc['late']} PO(s) late, {rc['at_risk']} at risk on history, {rc['thin']} with thin float.")
+    if ra.get("recommendation", {}).get("award"):
+        headline.append(f"Award recommendation: {ra['recommendation']['award']} (person to confirm).")
     total_cost = round(sum(p["run_cost_usd"] for p in parts), 6)
     res = {"headline": headline, "specialists": parts, "cross_findings": cross, "human_handoff": handoff,
            "handoff_count": len(handoff), "findings_total": len(allf)}

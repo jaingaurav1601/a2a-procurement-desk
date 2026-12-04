@@ -1,16 +1,17 @@
 # A2A Procurement Desk
 
-Three small specialist agents for construction procurement, plus a conductor. Built for the Kaya AI Grand Challenge, Track 03 Vertical Agents.
+Four small specialist agents for construction procurement, plus a conductor. Built for the Kaya AI Grand Challenge, Track 03 Vertical Agents.
 
-Procurement teams lose days on three checks. This repo does each one and shows its work:
+Procurement teams lose days on repeated checks. This repo does each one and shows its work:
 
 | Specialist | Question it answers | Input |
 |---|---|---|
 | `bid_leveling` | Are these bids for the same scope? What is missing, excluded or conditional? | RFQ scope CSV + bid text files |
 | `spec_compliance` | Does the submittal meet the spec, clause by clause? | Spec section + submittal |
-| `delivery_risk` | Will each PO arrive before it is needed, and what slips if not? | PO list CSV + schedule CSV |
+| `delivery_risk` | Will each PO arrive before it is needed, what slips if not, and what could the buyer do about it? Ranked. | PO list CSV + schedule CSV (+ history) |
+| `lead_time_forecast` | How long will each item really take? A range, not a single number. | Quoted-vs-actual history CSV + quoted weeks |
 
-The `conductor` runs all three on a project folder, merges the result and lists what a person must review.
+Outputs feed each other: the forecast feeds delivery risk (an item whose quoted date works but whose late-end forecast does not is marked "at risk"), and bid leveling ends in an award recommendation with reasons that the conductor cross-checks against the submittal. The `conductor` runs all four on a project folder, merges the result and lists what a person must review.
 
 ## Design rules
 
@@ -30,7 +31,7 @@ Measured on the sample project (3 bids, 1 spec, 1 submittal, 4 POs, 10 tasks), P
 ```bash
 python3 -m procurement_agents.conductor data          # readable report
 python3 -m procurement_agents.conductor data --json   # full JSON
-python3 -m unittest discover -s tests -v              # 13 tests
+python3 -m unittest discover -s tests -v              # 16 tests
 ```
 
 Python standard library only (tested on 3.10). No install step.
@@ -41,12 +42,14 @@ Python standard library only (tested on 3.10). No install step.
 python3 -m procurement_agents.mcp_server   # JSON-RPC 2.0 over stdio
 ```
 
-Tools: `level_bids`, `check_submittal`, `assess_delivery_risk`, `run_project`. Each takes file contents (`*_text`) or a path (`*_path`). See `mcp.example.json` for client config.
+Tools: `level_bids`, `check_submittal`, `assess_delivery_risk`, `forecast_lead_time`, `run_project`. Each takes file contents (`*_text`) or a path (`*_path`). See `mcp.example.json` for client config.
 
 ## What it finds on the sample project
 
 - **Bids:** only FICT-C covers the full scope. FICT-B is cheapest at $378,500 but covers 5 of 10 items and has a copper-index price clause. FICT-A leaves out supervision, spares and training. FICT-C needs 50% advance and drawings within 10 days.
 - **Submittal (Cobalt, Rev A):** three hard deviations (aluminum bus vs copper, ground fault on main only, metering class 1.0 vs 0.5), and three items sent to a person (voltage not stated, rear access added, witness test limited to one attendee).
+- **Award:** the bid leveler recommends FICT-C with reasons (full scope, 20.2% above the cheapest quote that covers half the scope, advance payment to negotiate) and marks it for a person to confirm.
+- **Lead time:** transformers quoted at 46 weeks come out at a 43.6 to 66.8 week range (median 56) on the sample history. That history file is invented (see `data/DATA.md`); replace it with real purchase history.
 - **Delivery:** transformers arrive about 153 days after the need date and generators about 76 days after. The schedule shows both earlier than the PO lead times allow.
 - **Conductor:** the one fully scoped bid has a submittal that does not meet spec, so its price needs a revised submittal before award.
 

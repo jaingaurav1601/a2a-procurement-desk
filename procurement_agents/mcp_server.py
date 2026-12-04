@@ -1,12 +1,12 @@
 """Minimal MCP server (JSON-RPC 2.0 over stdio, newline-delimited). Standard library only.
 
-Tools: level_bids, check_submittal, assess_delivery_risk, run_project.
+Tools: level_bids, check_submittal, assess_delivery_risk, forecast_lead_time, run_project.
 Each tool takes file contents inline or a path to a file.
 """
 import json
 import sys
 
-from . import bid_leveling, conductor, delivery_risk, spec_compliance
+from . import bid_leveling, conductor, delivery_risk, lead_time, spec_compliance
 
 PROTOCOL = "2024-11-05"
 
@@ -47,6 +47,10 @@ def t_risk(a):
                                 "schedule.csv", _txt(a, "schedule"))
 
 
+def t_forecast(a):
+    return lead_time.forecast(a.get("package_id", "PKG"), "history.csv", _txt(a, "history"), a["items"])
+
+
 def t_project(a):
     return conductor.run_project(a["data_dir"], a.get("package_id", "PKG"))
 
@@ -57,6 +61,9 @@ TOOLS = {
                     "scope_path": {"type": "string"}, "bids": {"type": "object"}, "bids_dir": {"type": "string"}}}, t_level),
     "check_submittal": ("Check a submittal against a spec section. Every finding cites both documents.", _schema("spec", "submittal"), t_spec),
     "assess_delivery_risk": ("Compare PO lead times with need dates and trace schedule impact.", _schema("pos", "schedule"), t_risk),
+    "forecast_lead_time": ("Forecast delivery ranges (P10/P50/P90 weeks) from a quoted-vs-actual history CSV. items: [{item, quoted_weeks, category?}].",
+                           {"type": "object", "properties": {"package_id": {"type": "string"}, "history_text": {"type": "string"},
+                            "history_path": {"type": "string"}, "items": {"type": "array"}}}, t_forecast),
     "run_project": ("Run all three specialists on a data folder and return one answer with a human hand-off list.",
                     {"type": "object", "properties": {"data_dir": {"type": "string"}, "package_id": {"type": "string"}},
                      "required": ["data_dir"]}, t_project),

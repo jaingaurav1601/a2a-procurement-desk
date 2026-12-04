@@ -70,6 +70,39 @@ def parse_bid(name, text):
     return bid
 
 
+def _recommend(rows, findings, scope):
+    """Award recommendation with reasons. Never picks on price alone and never prices the gaps."""
+    priced = [r for r in rows if r["price_usd"] is not None]
+    if not priced:
+        return {"award": None, "reasons": [], "finding": None}
+    full = [r for r in priced if not r["missing_scope"]]
+    lowest = min(priced, key=lambda r: r["price_usd"])
+    flagged = lambda r: [t for t in r["terms"] if t["impact"] in ("price", "schedule", "cash flow") and t["term"] != "price validity"]
+    sources = [src(f"{r['bid']}.txt", "Total price and scope list") for r in priced]
+    if not full:
+        names = ", ".join(r["bid"] for r in priced)
+        reasons = ["No bid covers the full RFQ scope.",
+                   "Issue clarifications to all bidders for the missing items and re-level before award."]
+        f = finding("award-recommendation", f"No award yet: none of {names} covers the full scope. Send a clarification round first.",
+                    sources, 0.8, "Award is a person's decision; gaps cannot be priced from these bids.", force_human=True)
+        return {"award": None, "reasons": reasons, "finding": f}
+    best = min(full, key=lambda r: (len(flagged(r)), r["price_usd"]))
+    reasons = [f"{best['bid']} covers all {best['scope_total']} scope items; no exclusions or silent gaps."]
+    if lowest["bid"] != best["bid"]:
+        prem = (best["price_usd"] / lowest["price_usd"] - 1) * 100
+        reasons.append(f"It costs {prem:.1f}% more than the lowest quote ({lowest['bid']}, ${lowest['price_usd']:,.0f}), "
+                       f"which covers only {lowest['scope_covered']}/{lowest['scope_total']} items. The premium is not a like-for-like gap because the missing items were not priced.")
+    if len(full) > 1:
+        reasons.append(f"{len(full)} bids cover the full scope; ranked by fewest price/schedule/cash-flow conditions, then price.")
+    for t in flagged(best):
+        reasons.append(f"Negotiate before award: {t['term']} ({t['text']}).")
+    ranking = sorted(priced, key=lambda r: (len(r["missing_scope"]), len(flagged(r)), r["price_usd"]))
+    f = finding("award-recommendation",
+                f"Recommend {best['bid']} ({best['vendor']}) subject to negotiating its conditions. " + " ".join(reasons[1:2]),
+                sources, 0.8, "Award is a person's decision; confirm conditions and the unpriced scope of cheaper bids.", force_human=True)
+    return {"award": best["bid"], "reasons": reasons, "ranking": [r["bid"] for r in ranking], "finding": f}
+
+
 def level(package_id, scope_csv, bids):
     """bids: {name: text}. Returns an envelope dict."""
     with Timer() as t:
@@ -126,7 +159,11 @@ def level(package_id, scope_csv, bids):
                 f"covers {cheapest['scope_covered']}/{cheapest['scope_total']} scope items. "
                 "It is not the lowest price for the full scope. No unit prices were given, so the gap cannot be priced here.",
                 [src(f"{cheapest['bid']}.txt", "Total price and scope list")], 0.9))
+        recommendation = _recommend(rows, findings, scope)
+        if recommendation["finding"]:
+            findings.append(recommendation["finding"])
         summary = {
+            "recommendation": {k: v for k, v in recommendation.items() if k != "finding"},
             "scope_items": len(scope),
             "bids": rows,
             "fully_scoped_bids": [r["bid"] for r in full],

@@ -24,7 +24,7 @@ Outputs feed each other: the forecast feeds delivery risk (an item whose quoted 
 
 The specialists are **rules-based. They call no LLM.** Model field in every result: `rules-v0.1 (deterministic, no LLM)`.
 
-Measured on the sample project (3 bids, 1 spec, 1 submittal, 4 POs, 10 tasks), Python 3.10, one run of all three specialists plus conductor: **0.8 ms average over 50 runs**. Cost per run: **$0.00** (no API calls, no network). Each result reports `run_cost_usd` and `latency_s`.
+Measured on the sample project (3 bids, 1 spec, 1 submittal, 4 POs, 10 tasks), Python 3.10, one run of all four specialists plus conductor: **1.7 ms average over 50 runs** (four specialists plus conductor). Cost per run: **$0.00** (no API calls, no network). Each result reports `run_cost_usd` and `latency_s`.
 
 ## Run it
 

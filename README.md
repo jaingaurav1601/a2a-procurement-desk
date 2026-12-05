@@ -5,7 +5,7 @@ Nine small agents and a conductor that take a construction equipment package fro
 **Try it live (no install, runs in your browser):** https://jaingaurav1601.github.io/a2a-procurement-desk/ . Load the sample or drop in your own bids, spec and purchase orders.
 
 **Team:** Gaurav Jain and Bhavya Jain (both SnapBooks). Track 03 Vertical Agents, Professionals division.
-**Demo video (5 min max):** https://youtu.be/prh_qTSrBeE (a re-cut with the live screen recording is in progress). **Slide deck:** [docs/deck.pdf](docs/deck.pdf). **Market notes:** [docs/MARKET.md](docs/MARKET.md).
+**Demo video (1:35, real screen recording of the live demo, AI-synthesized narration):** https://youtu.be/PAnrcB83o_Y . **Slide deck:** [docs/deck.pdf](docs/deck.pdf). **Market notes:** [docs/MARKET.md](docs/MARKET.md).
 
 ## What it does
 
